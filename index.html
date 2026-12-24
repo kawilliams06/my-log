@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data: blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My log">
+<title>Body and mind log</title>
+<meta name="claude:search" content="A personal health tracker app for a phone, shown with sample data. Log attacks, medications, water, food, vitals, cycle, stress and appointments, keep files, journal beside a PDF, open and import other health apps, and compare symptom days with possible triggers. Calm misty hills, soft rounded cards, bottom tab bar. Also known as a symptom diary or chronic illness journal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f2,#131c20);--card:light-dark(#fff,#1d282d);--ink:light-dark(#24363a,#e8efee);--dim:light-dark(#566a6d,#a3b5b6);--line:light-dark(#e3eae9,#2f3d42);--soft:light-dark(#e9f0ef,#2a383d);
+--c:light-dark(#2f6a6c,#2f6a6c);--ct:light-dark(#2a6264,#9fd3cf);--sky1:light-dark(#f9d9c4,#1c2b3d);--sky2:light-dark(#fbeee2,#34465a);--h1:light-dark(#bcd6d2,#33535c);--h2:light-dark(#8fb9b6,#234047);--sun:light-dark(#f3a57e,#f3dcc0);--warm:light-dark(#e08e66,#f0ad8b);--cool:light-dark(#7a80b8,#a4aae0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.physical{--sky1:light-dark(#cfe6e2,#17323a);--sky2:light-dark(#edf6f2,#2b4d53)}
+.mind{--c:light-dark(#565b94,#565b94);--ct:light-dark(#4e538c,#bfc4f2);--soft:light-dark(#ecedf6,#2c3246);--sky1:light-dark(#d5d5ee,#24274a);--sky2:light-dark(#f8e6e4,#474a72);--h1:light-dark(#c3c4e2,#41466f);--h2:light-dark(#a0a4d0,#2c3154)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:ui-serif,"New York",Georgia,serif;font-weight:500;margin:0}h1{font-size:36px;line-height:1.1}h2{font-size:21px;line-height:1.25}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:22px;min-height:44px;padding:9px 17px;background:var(--soft);font-weight:550}
+button.go{background:var(--c);color:#fff}a.btn{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:22px;min-height:44px;padding:9px 17px;background:var(--soft);font-weight:550;color:inherit;text-decoration:none}.grid .btn{padding:12px 8px;min-height:52px}
+button.link{background:none;color:var(--ct);padding-inline:4px}
+:focus-visible{outline:3px solid var(--ct);outline-offset:2px}
+.in{max-width:680px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+#demo{background:var(--sky1);color:var(--ink);font-size:14px;padding:calc(7px + env(safe-area-inset-top)) 0 7px;text-align:center}
+.band{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 75%);height:188px;overflow:hidden;padding-top:28px}.band.tall{height:300px;padding-top:36px}
+#demo[hidden]+main .band{padding-top:calc(28px + env(safe-area-inset-top));height:calc(188px + env(safe-area-inset-top))}#demo[hidden]+main .band.tall{height:calc(300px + env(safe-area-inset-top))}
+.band .in{position:relative;z-index:1}.band p{margin-top:4px}
+.scene{position:absolute;inset:auto 0 -1px;width:100%;height:78%}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #1c3a3c1a;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px env(safe-area-inset-bottom)}
+nav button{background:none;font-size:13px;padding:6px 0;display:grid;justify-items:center;gap:2px;color:var(--dim)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--ct)}
+section{margin-top:24px}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;margin-bottom:4px}
+.card{background:var(--card);border-radius:22px;padding:16px 18px}.card>.row:first-child{padding-top:4px}.card>.row:last-child{border:0;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid button{padding:12px 8px;min-height:52px}
+.grid>:last-child:nth-child(odd){grid-column:1/-1}
+.seg{display:flex;background:var(--soft);border-radius:24px;padding:4px;margin-top:14px}.seg button{flex:1;background:none;padding:8px 4px}.seg [aria-pressed=true]{background:var(--card);color:var(--ct);box-shadow:0 1px 5px #1c3a3c26}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;font-weight:400}
+.row>span:first-child{flex:1;overflow-wrap:anywhere}.row small,.dim{color:var(--dim);font-size:15px}.row small{display:block}
+.row time{color:var(--dim);font-size:14px;flex:none}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.cmp{display:grid;grid-template-columns:5.6em 1fr 6.6em;gap:6px 10px;align-items:center;font-size:15px;margin:10px 0}.cmp .o i{background:var(--dim)}
+.find{margin-top:12px}.find h2{font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:auto}
+dialog::backdrop{background:#13262a80}dialog form,dialog .pad{padding:22px 20px calc(26px + env(safe-area-inset-bottom));display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:550}label.ck{display:flex;align-items:center;gap:10px}label.ck input{width:24px;height:24px;flex:none}
+input:not([type=range],[type=checkbox]),select,textarea{width:100%;min-height:48px;border:1px solid var(--dim);border-radius:14px;background:var(--card);padding:9px 13px;font-weight:400;appearance:none}
+select{background-image:linear-gradient(45deg,#0000 50%,var(--dim) 50%),linear-gradient(-45deg,#0000 50%,var(--dim) 50%);background-size:6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat;padding-right:34px}
+textarea{min-height:120px;resize:vertical}input[type=range]{width:100%;height:34px;accent-color:var(--c)}
+canvas,dialog img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
+pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace;background:var(--soft);padding:14px;border-radius:14px;margin:0;overflow-wrap:anywhere}
+#gate{min-height:100%;background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--bg));padding:calc(48px + env(safe-area-inset-top)) 0 40px}
+#gate form{display:grid;gap:14px;margin-top:22px}#gate li{margin-bottom:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:22px;z-index:9}
+svg text{font:13px ui-rounded,system-ui,sans-serif;fill:currentColor}
+summary{min-height:44px;padding:11px 0;cursor:pointer}
+</style></head><body>
+<div id="demo" hidden><div class="in">Sample data. Anything you enter here is not saved.</div></div>
+<main id="main" hidden></main>
+<nav id="nav" hidden aria-label="Sections"></nav>
+<div id="gate" hidden></div>
+<dialog id="sheet" aria-label="Details"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>
