@@ -70,7 +70,7 @@ const band=(h,p,tall)=>`<header class="band ${tall?'tall':''}"><svg class="scene
 const seg=(v,o)=>`<div class="seg" role="group" aria-label="Show">${Object.entries(o).map(([k,l])=>`<button data-a="sub" data-v="${v}" data-k="${k}" aria-pressed="${sub[v]===k}">${l}</button>`).join('')}</div>`;
 const APPS=[['visible','Visible','Symptoms and all-day heart rate','1624474919'],['flo','Flo','Period and cycle','1038369065'],['balloon','Balloon','Bowel movements','6471620319'],['onetouch','OneTouch Reveal','Finger-prick glucose','651293599'],['lingo','Lingo','Glucose sensor'],['omron','OMRON connect','Blood pressure','1166317885']];
 // Web links that Apple's app-link records say open these apps directly.
-const DIRECT={visible:'https://app.makevisible.com/',balloon:'https://www.balloonguthealth.com/open_app/',lingo:'https://www.hellolingo.com/app/',onetouch:'https://onetouchreveal.onelink.me/vzQU/'};
+const DIRECT={visible:'https://app.makevisible.com/',balloon:'https://balloonguthealth.com/open_app/',lingo:'https://www.hellolingo.com/app/',onetouch:'https://onetouchreveal.onelink.me/vzQU/'};
 const direct=k=>!cfg().viaShortcut?.[k]&&DIRECT[k];
 const oneTap=k=>!demo&&!!cfg().tap?.[k];
 const openA=([k,n],l)=>direct(k)?`<a class="btn" href="${DIRECT[k]}" target="_blank" rel="noopener noreferrer">${l||'Open'}</a>`:oneTap(k)||(!demo&&cfg().viaShortcut?.[k])?`<a class="btn" href="shortcuts://run-shortcut?name=${encodeURIComponent('Open '+n)}">${l||'Open'}</a>`:`<button data-a="tapSetup">${l||'Open'}</button>`;
